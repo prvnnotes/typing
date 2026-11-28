@@ -356,15 +356,25 @@ document.querySelectorAll('.duration').forEach(btn => {
 });
 
 function shuffle(arr){ return [...arr].sort(() => Math.random() - .5); }
+function makeParagraphChunk(forCategory){
+  // Each passage segment contains 7 standard sentences and 2 detail-rich
+  // sentences (about 22%), including quotes, brackets, figures and dates.
+  const regular = shuffle(sentenceBanks[forCategory]).slice(0, 7);
+  const details = shuffle(detailSentenceBanks[forCategory]).slice(0, 2);
+  return shuffle([...regular, ...details]).join(' ');
+}
 function makeParagraph(){
   const categories = Object.keys(sentenceBanks);
   const choices = categories.filter(c => c !== category || categories.length === 1);
   category = choices[Math.floor(Math.random() * choices.length)];
-  // Each generated paragraph contains 7 standard sentences and 2 detail-rich
-  // sentences (about 22% of the paragraph), including quotes, brackets and numbers.
-  const regular = shuffle(sentenceBanks[category]).slice(0, 7);
-  const details = shuffle(detailSentenceBanks[category]).slice(0, 2);
-  return shuffle([...regular, ...details]).join(' ');
+  return makeParagraphChunk(category);
+}
+function extendPassageIfNeeded(){
+  // Keep a fresh segment ready before the candidate reaches the end.
+  // This lets 5- and 10-minute tests continue naturally until the timer ends.
+  if(passageText.length - typed.length <= 250){
+    passageText += ' ' + makeParagraphChunk(category);
+  }
 }
 function startTest(){
   clearInterval(timerHandle);
@@ -488,6 +498,7 @@ function handleKey(e){
   typed.push({value:e.key,correct});
   totalKeyAttempts++;
   if(!correct) totalMistakes++;
+  extendPassageIfNeeded();
   renderPassage();
   updateStats();
   if(typed.length >= passageText.length) finishTest('complete');
