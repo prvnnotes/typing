@@ -68,11 +68,33 @@ h1{color:var(--navy);font-size:36px;letter-spacing:-.6px;margin:13px 0 9px}
 .result-badge{border-radius:30px;padding:10px 15px;font-size:11px;letter-spacing:.5px;font-weight:800;text-align:center}
 .badge-excellent{background:#e6f4e8;color:#287b39}.badge-good{background:#e8f3eb;color:#347d4c}
 .badge-work{background:#fff3d9;color:#94630a}.badge-bad{background:#fde8e8;color:#b73c3c}
-.result-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:30px 0 24px}
-.metric{background:#f7f9fb;border:1px solid #edf0f3;border-radius:10px;padding:20px}
-.metric strong{display:block;color:var(--navy);font-size:29px;margin-bottom:6px;font-variant-numeric:tabular-nums}
-.metric span{color:#7d8793;font-size:12px}
-.result-rule{padding:15px 17px;border-radius:9px;background:#f7f9fb;color:#697584;font-size:13px;line-height:1.6;margin-bottom:25px}
+.result-highlights{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;margin:28px 0 20px}
+.highlight-card{border:1px solid #e6ebf1;border-radius:12px;padding:22px 25px;background:#f7f9fb;min-height:142px;display:flex;flex-direction:column;justify-content:center}
+.primary-highlight{background:#f2f6fb;border-color:#dce6f1}
+.accuracy-highlight{background:#fbfcfd}
+.highlight-label{font-size:11px;letter-spacing:1px;font-weight:700;color:#778596}
+.highlight-card strong{font-size:48px;line-height:1.1;color:var(--navy);margin:9px 0 5px;font-variant-numeric:tabular-nums}
+.highlight-card small{font-size:12px;color:#8792a0}
+.performance-chart{border:1px solid #e8edf2;border-radius:12px;padding:20px 23px;margin:0 0 17px;background:#fff}
+.chart-heading{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:20px}
+.chart-heading strong{display:block;color:#34465b;font-size:14px;margin-bottom:4px}
+.chart-heading span{font-size:11px;color:#8994a1}
+.chart-legend{display:flex;gap:14px;align-items:center;white-space:nowrap}
+.chart-legend span{display:flex;align-items:center;gap:6px}
+.chart-legend i{display:inline-block;width:9px;height:9px;border-radius:3px}
+.legend-gross{background:#c5d0dc}.legend-net{background:#244b78}
+.chart-row{display:grid;grid-template-columns:185px minmax(80px,1fr) minmax(80px,1fr) 78px;align-items:center;gap:12px;margin:14px 0}
+.chart-label{font-size:12px;color:#667486}
+.bar-line{height:11px;background:#eef2f6;border-radius:20px;overflow:hidden}
+.bar{display:block;height:100%;width:0;border-radius:20px;transition:width .35s ease}
+.gross-bar{background:#c5d0dc}.net-bar{background:#244b78}
+.chart-values{display:flex;justify-content:space-between;gap:8px;font-size:12px;font-weight:700;color:#536276;font-variant-numeric:tabular-nums}
+.chart-values span:last-child{color:var(--navy)}
+.result-supporting{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 24px}
+.supporting-metric{background:#f7f9fb;border:1px solid #edf0f3;border-radius:9px;padding:13px 15px;display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.supporting-metric strong{font-size:19px;color:#344b68;font-variant-numeric:tabular-nums}
+.supporting-metric span{font-size:10px;color:#84909d;letter-spacing:.35px;text-align:right}
+.result-rule{display:none}
 .result-actions{display:flex;gap:12px;flex-wrap:wrap}
 .result-actions .btn{flex:1;min-width:170px}
 .footer{text-align:center;color:#a0a8b1;font-size:11px;margin:28px 0 18px}
@@ -84,12 +106,12 @@ h1{color:var(--navy);font-size:36px;letter-spacing:-.6px;margin:13px 0 9px}
  .test-wrap{padding:16px 14px 22px}.test-status{padding:6px 0 10px;margin-bottom:14px}.timer-actions{gap:9px}.restart-btn{padding:7px 9px;font-size:11px}
  .passage-shell{padding:18px 14px;min-height:55vh}.passage{font-size:21px;letter-spacing:.5px;line-height:1.9}
  .stats{gap:10px;font-size:11px}.stats strong{font-size:13px}
- #resultScreen{padding:27px 20px;margin-top:3vh}.result-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
- .metric{padding:15px}.metric strong{font-size:25px}
+ #resultScreen{padding:27px 20px;margin-top:3vh}.result-highlights{grid-template-columns:1fr 1fr;gap:9px}.highlight-card{padding:17px;min-height:120px}.highlight-card strong{font-size:36px}.performance-chart{padding:16px 13px}.chart-row{grid-template-columns:1fr 1fr 1fr;gap:8px}.chart-label{grid-column:1/-1}.chart-values{grid-column:1/-1}.result-supporting{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.supporting-metric{padding:11px}
 }
+@media(max-width:430px){.result-highlights{grid-template-columns:1fr}.highlight-card strong{font-size:34px}.chart-heading{align-items:flex-start;flex-direction:column}.chart-row{grid-template-columns:1fr 1fr;}.chart-label,.chart-values{grid-column:1/-1}}
 @media(min-width:701px) and (max-width:1050px){.home{padding:40px 34px}.home-content{max-width:520px}.duration{padding:13px 5px}.duration.active{padding:12px 4px}.result-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.passage{font-size:24px;letter-spacing:.7px}}
 @media print{
- body{background:#fff}.topbar,.result-actions,.footer{display:none!important}
+ body{background:#fff}.performance-chart,.highlight-card,.supporting-metric{break-inside:avoid}.topbar,.result-actions,.footer{display:none!important}
  #resultScreen{display:block!important;box-shadow:none;border:0;margin:0;max-width:none}
 }
 </style>
@@ -158,15 +180,50 @@ h1{color:var(--navy);font-size:36px;letter-spacing:-.6px;margin:13px 0 9px}
         <div class="result-sub" id="resultMeta">3-minute assessment</div>
       </div>
     </div>
-    <div class="result-grid">
-      <div class="metric"><strong id="resultGrossWpm">0</strong><span>GROSS WORDS PER MINUTE</span></div>
-      <div class="metric"><strong id="resultNetWpm">0</strong><span>NET WORDS PER MINUTE</span></div>
-      <div class="metric"><strong id="resultGrossCpm">0</strong><span>GROSS CHARACTERS PER MINUTE</span></div>
-      <div class="metric"><strong id="resultNetCpm">0</strong><span>NET CHARACTERS PER MINUTE</span></div>
-      <div class="metric"><strong id="resultAccuracy">100%</strong><span>ACCURACY</span></div>
-      <div class="metric"><strong id="resultErrors">0</strong><span>TOTAL ERRORS</span></div>
+    <div class="result-highlights">
+      <div class="highlight-card primary-highlight">
+        <span class="highlight-label">NET WORDS PER MINUTE</span>
+        <strong id="resultNetWpm">0</strong>
+        <small>Typing speed after error deduction</small>
+      </div>
+      <div class="highlight-card accuracy-highlight">
+        <span class="highlight-label">ACCURACY</span>
+        <strong id="resultAccuracy">100%</strong>
+        <small>Based on the total typing error rate</small>
+      </div>
     </div>
-    <div class="result-rule" id="resultExplanation">Assessment completed. Review the performance metrics below.</div>
+
+    <div class="performance-chart">
+      <div class="chart-heading">
+        <div>
+          <strong>Typing performance</strong>
+          <span>Gross speed compared with net speed</span>
+        </div>
+        <div class="chart-legend">
+          <span><i class="legend-gross"></i>Gross</span>
+          <span><i class="legend-net"></i>Net</span>
+        </div>
+      </div>
+      <div class="chart-row">
+        <div class="chart-label">Words per minute (WPM)</div>
+        <div class="bar-line"><span class="bar gross-bar" id="grossWpmBar"></span></div>
+        <div class="bar-line"><span class="bar net-bar" id="netWpmBar"></span></div>
+        <div class="chart-values"><span id="chartGrossWpm">0</span><span id="chartNetWpm">0</span></div>
+      </div>
+      <div class="chart-row">
+        <div class="chart-label">Characters per minute (CPM)</div>
+        <div class="bar-line"><span class="bar gross-bar" id="grossCpmBar"></span></div>
+        <div class="bar-line"><span class="bar net-bar" id="netCpmBar"></span></div>
+        <div class="chart-values"><span id="chartGrossCpm">0</span><span id="chartNetCpm">0</span></div>
+      </div>
+    </div>
+
+    <div class="result-supporting">
+      <div class="supporting-metric"><strong id="resultGrossWpm">0</strong><span>GROSS WPM</span></div>
+      <div class="supporting-metric"><strong id="resultGrossCpm">0</strong><span>GROSS CPM</span></div>
+      <div class="supporting-metric"><strong id="resultNetCpm">0</strong><span>NET CPM</span></div>
+      <div class="supporting-metric"><strong id="resultErrors">0</strong><span>TOTAL ERRORS</span></div>
+    </div>
     <div class="result-actions">
       <button id="repeatBtn" class="btn">REPEAT TEST</button>
       <button id="homeBtn" class="btn secondary">BACK TO HOME</button>
@@ -454,6 +511,16 @@ function finishTest(reason){
   document.getElementById('resultNetCpm').textContent = netCpm;
   document.getElementById('resultAccuracy').textContent = acc + '%';
   document.getElementById('resultErrors').textContent = totalMistakes;
+  document.getElementById('chartGrossWpm').textContent = grossWpm;
+  document.getElementById('chartNetWpm').textContent = netWpm;
+  document.getElementById('chartGrossCpm').textContent = grossCpm;
+  document.getElementById('chartNetCpm').textContent = netCpm;
+  const wpmScale = grossWpm > 0 ? 100 : 0;
+  const cpmScale = grossCpm > 0 ? 100 : 0;
+  document.getElementById('grossWpmBar').style.width = wpmScale + '%';
+  document.getElementById('netWpmBar').style.width = (grossWpm > 0 ? (netWpm / grossWpm) * 100 : 0) + '%';
+  document.getElementById('grossCpmBar').style.width = cpmScale + '%';
+  document.getElementById('netCpmBar').style.width = (grossCpm > 0 ? (netCpm / grossCpm) * 100 : 0) + '%';
   const endText = reason === 'complete' ? 'Paragraph completed' : 'Time completed';
   document.getElementById('resultMeta').textContent = `${selectedMinutes}-minute assessment · ${endText} · ${new Date().toLocaleDateString()}`;
   document.getElementById('resultExplanation').textContent = 'Assessment completed. Review the performance metrics below.';
