@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kataria | Typing Assessment</title>
+<style>
+:root{
+  --navy:#17365d; --navy2:#244b78; --ink:#444b55; --muted:#7b8490;
+  --line:#d9dde2; --bg:#f4f6f8; --green:#78b77a; --green-bg:#e9f5e8;
+  --red:#d95b5b; --red-bg:#fde8e8; --blue:#1689e8; --white:#fff;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:var(--ink);min-height:100vh}
+.topbar{height:72px;background:#fff;border-bottom:1px solid #e5e8ec;display:flex;align-items:center;padding:0 5.5%;gap:16px}
+.brand{font-weight:800;letter-spacing:2px;color:var(--navy);font-size:22px}
+.brand small{display:block;font-size:9px;letter-spacing:2.2px;color:#778393;margin-top:3px;font-weight:600}
+.toplabel{margin-left:auto;color:#778393;font-size:12px;letter-spacing:.7px;text-transform:uppercase}
+main{max-width:1120px;margin:42px auto;padding:0 24px}
+.panel{background:#fff;border:1px solid #e8ebef;border-radius:14px;box-shadow:0 8px 28px rgba(20,43,70,.05)}
+.home{max-width:700px;margin:8vh auto 0;padding:52px 48px;text-align:center}
+.kicker{font-size:11px;letter-spacing:2px;color:#8792a0;font-weight:700;text-transform:uppercase}
+h1{color:var(--navy);font-size:32px;margin:14px 0 10px}
+.sub{color:#77818e;line-height:1.6;margin:0 auto 34px;max-width:460px;font-size:15px}
+.duration-label{font-size:13px;font-weight:700;color:#5b6572;margin-bottom:13px}
+.durations{display:flex;justify-content:center;gap:12px;margin-bottom:30px}
+.duration{border:1px solid #d8dee6;background:#fff;color:#445264;border-radius:9px;padding:13px 26px;font-size:14px;font-weight:700;cursor:pointer;min-width:105px}
+.duration.active{border:2px solid var(--navy2);background:#f2f6fb;color:var(--navy);padding:12px 25px}
+.btn{border:0;border-radius:9px;background:var(--navy);color:#fff;padding:14px 26px;font-weight:700;letter-spacing:.5px;cursor:pointer;font-size:14px;transition:.15s}
+.btn:hover{background:var(--navy2);transform:translateY(-1px)}
+.btn.secondary{background:#fff;color:var(--navy);border:1px solid #cbd4df}
+.btn.secondary:hover{background:#f5f8fb}
+.full{width:100%;max-width:330px}
+.note{font-size:12px;color:#98a1ac;margin-top:20px}
+#testScreen{display:none}
+.test-wrap{padding:24px 28px 30px}
+.test-status{
+  position:sticky;top:0;z-index:20;background:#fff;
+  padding:0 0 12px;margin:0 0 18px;
+  border-bottom:1px solid #edf0f3;
+}
+.test-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.test-brand{font-size:13px;letter-spacing:1.5px;color:var(--navy);font-weight:800}
+.timer-actions{display:flex;align-items:center;gap:18px}.timer{font-size:25px;font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}.restart-btn{border:1px solid #d5dde7;background:#fff;color:var(--navy);border-radius:7px;padding:8px 12px;font-size:12px;font-weight:700;cursor:pointer}.restart-btn:hover{background:#f2f6fb;border-color:#aebed0}
+.stats{display:flex;gap:26px;align-items:center;color:#77818e;font-size:13px}
+.stats strong{color:#3e4b5b;font-size:15px;margin-left:5px}
+.progress{height:4px;background:#edf0f3;border-radius:9px;overflow:hidden;margin-bottom:20px}
+.progress span{display:block;height:100%;width:0;background:var(--navy2);transition:width .15s}
+.passage-shell{background:#fff;border-radius:10px;padding:10px 10px 6px;border:1px solid #eef0f2;min-height:300px}
+.passage{font-family:Arial,Helvetica,sans-serif;font-size:29px;line-height:1.98;letter-spacing:5px;word-spacing:1px;color:#555;overflow-wrap:normal;word-break:normal;hyphens:none;user-select:none}
+.passage .char{border-radius:5px;padding:1px 1px 2px;white-space:pre-wrap}
+.passage .correct{color:var(--green);background:var(--green-bg)}
+.passage .incorrect{color:var(--red);background:var(--red-bg)}
+.passage .current{border-bottom:3px solid var(--blue);border-radius:0}
+.passage .pending{color:#555}
+.input-hint{text-align:center;color:#9aa3ad;font-size:12px;margin:17px 0 0}
+.hidden-input{position:fixed;opacity:0;left:-1000px;top:-1000px;width:1px;height:1px}
+.test-foot{display:flex;justify-content:space-between;align-items:center;margin-top:17px;color:#7b8490;font-size:12px}
+#resultScreen{display:none;max-width:760px;margin:5vh auto 0;padding:38px 42px}
+.result-top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
+.result-top h2{color:var(--navy);margin:0 0 6px;font-size:25px}
+.result-sub{font-size:13px;color:#84909d}
+.result-badge{border-radius:30px;padding:10px 15px;font-size:11px;letter-spacing:.5px;font-weight:800;text-align:center}
+.badge-excellent{background:#e6f4e8;color:#287b39}.badge-good{background:#e8f3eb;color:#347d4c}
+.badge-work{background:#fff3d9;color:#94630a}.badge-bad{background:#fde8e8;color:#b73c3c}
+.result-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:30px 0 24px}
+.metric{background:#f7f9fb;border:1px solid #edf0f3;border-radius:10px;padding:20px}
+.metric strong{display:block;color:var(--navy);font-size:29px;margin-bottom:6px;font-variant-numeric:tabular-nums}
+.metric span{color:#7d8793;font-size:12px}
+.result-rule{padding:15px 17px;border-radius:9px;background:#f7f9fb;color:#697584;font-size:13px;line-height:1.6;margin-bottom:25px}
+.result-actions{display:flex;gap:12px;flex-wrap:wrap}
+.result-actions .btn{flex:1;min-width:170px}
+.footer{text-align:center;color:#a0a8b1;font-size:11px;margin:28px 0 18px}
+@media(max-width:700px){
+ main{margin:20px auto;padding:0 12px}.home{padding:38px 20px;margin-top:5vh}
+ h1{font-size:26px}.durations{gap:7px}.duration{min-width:0;padding:12px 18px}
+ .duration.active{padding:11px 17px}.test-wrap{padding:17px 13px}
+ .test-status{padding-bottom:10px;margin-bottom:14px}.timer-actions{gap:9px}.restart-btn{padding:7px 9px;font-size:11px}
+ .passage{font-size:21px;letter-spacing:2.5px;line-height:2}
+ .stats{gap:10px;font-size:11px}.stats strong{font-size:13px}
+ #resultScreen{padding:27px 20px;margin-top:3vh}.result-grid{gap:9px}
+ .metric{padding:15px}.metric strong{font-size:25px}
+}
+@media print{
+ body{background:#fff}.topbar,.result-actions,.footer{display:none!important}
+ #resultScreen{display:block!important;box-shadow:none;border:0;margin:0;max-width:none}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">KATARIA<small>BUSINESS INSURANCE</small></div>
+  <div class="toplabel">Typing Assessment</div>
+</header>
+
+<main>
+  <section id="homeScreen" class="panel home">
+    <div class="kicker">Internal Recruitment Assessment</div>
+    <h1>Typing Speed Test</h1>
+    <p class="sub">Measure your typing speed and accuracy through a timed business-focused typing assessment.</p>
+    <div class="duration-label">SELECT TEST DURATION</div>
+    <div class="durations" role="group" aria-label="Test duration">
+      <button class="duration" data-minutes="1">1 MIN</button>
+      <button class="duration active" data-minutes="3">3 MIN</button>
+      <button class="duration" data-minutes="5">5 MIN</button>
+    </div>
+    <button id="startBtn" class="btn full">START TEST</button>
+    <div class="note">A new paragraph is selected automatically for every test.</div>
+  </section>
+
+  <section id="testScreen" class="panel">
+    <div class="test-wrap">
+      <div class="test-status">
+        <div class="test-head">
+          <div class="test-brand">KATARIA <span style="font-weight:400;color:#8792a0">/ TYPING TEST</span></div>
+          <div class="timer-actions"><button type="button" id="restartTestBtn" class="restart-btn" title="Restart this test">↻ Restart</button><div class="timer" id="timer">03:00</div></div>
+        </div>
+        <div class="stats">
+          <span>GROSS WPM<strong id="liveGrossWpm">0</strong></span>
+          <span>NET WPM<strong id="liveNetWpm">0</strong></span>
+          <span>GROSS CPM<strong id="liveGrossCpm">0</strong></span>
+          <span>NET CPM<strong id="liveNetCpm">0</strong></span>
+          <span>ACCURACY<strong id="liveAccuracy">100%</strong></span>
+          <span>PROGRESS<strong id="liveProgress">0%</strong></span>
+        </div>
+        <div class="progress"><span id="progressBar"></span></div>
+      </div>
+      <div class="passage-shell" id="passageShell">
+        <div class="passage" id="passage" aria-label="Typing passage"></div>
+      </div>
+      <textarea class="hidden-input" id="typingInput" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Typing input"></textarea>
+      <div class="input-hint">Click the paragraph and start typing. Backspace is enabled to correct mistakes.</div>
+      <div class="test-foot"><span id="categoryLabel">Business paragraph</span><span>Copy and paste disabled</span></div>
+    </div>
+  </section>
+
+  <section id="resultScreen" class="panel">
+    <div class="result-top">
+      <div>
+        <div class="kicker">Kataria Business Insurance</div>
+        <h2>Typing Assessment Result</h2>
+        <div class="result-sub" id="resultMeta">3-minute assessment</div>
+      </div>
+      <div id="resultBadge" class="result-badge badge-good">GOOD</div>
+    </div>
+    <div class="result-grid">
+      <div class="metric"><strong id="resultGrossWpm">0</strong><span>GROSS WORDS PER MINUTE</span></div>
+      <div class="metric"><strong id="resultNetWpm">0</strong><span>NET WORDS PER MINUTE</span></div>
+      <div class="metric"><strong id="resultGrossCpm">0</strong><span>GROSS CHARACTERS PER MINUTE</span></div>
+      <div class="metric"><strong id="resultNetCpm">0</strong><span>NET CHARACTERS PER MINUTE</span></div>
+      <div class="metric"><strong id="resultAccuracy">100%</strong><span>ACCURACY</span></div>
+      <div class="metric"><strong id="resultErrors">0</strong><span>TOTAL ERRORS</span></div>
+    </div>
+    <div class="result-rule" id="resultExplanation"></div>
+    <div class="result-actions">
+      <button id="repeatBtn" class="btn">REPEAT TEST</button>
+      <button id="homeBtn" class="btn secondary">BACK TO HOME</button>
+      <button id="printBtn" class="btn secondary">PRINT RESULT</button>
+    </div>
+  </section>
+  <div class="footer">KATARIA BUSINESS INSURANCE · INTERNAL USE</div>
+</main>
+
+<script>
+
+const detailSentenceBanks = {
+  Insurance: [
+    'The customer requested coverage of INR 25,00,000 (twenty-five lakh) and asked, "Does this include accidental damage?"',
+    'The policy was issued on 14/08/2026, with a premium of INR 18,450 (including applicable taxes).',
+    'The claims officer noted, "Please submit the invoice, photographs, and claim form" (within 7 working days).',
+    'The renewal team contacted 12 customers on 05/11/2026; 9 confirmed their details and 3 requested a callback.',
+    'The policy schedule lists 4 insured locations (Mumbai, Pune, Surat, and Jaipur) with separate coverage limits.'
+  ],
+  Jewellery: [
+    'The stock report recorded 125 gold items (22K) and 38 diamond pieces; the declared value was INR 42,75,000.',
+    'The customer asked, "Is this necklace covered outside the showroom?" (The policy wording should be checked.)',
+    'A 10-gram gold chain was valued at INR 72,500 on 18/10/2026, subject to the applicable market rate.',
+    'The inventory sheet includes item code JWL-2048, gross weight 18.6 grams, and purity marked as 22K.',
+    'The valuation report stated, "All stones were examined" (including 3 diamonds with individual certificates).'
+  ],
+  Sales: [
+    'The sales executive contacted 25 prospects on Monday (17/11/2026) and scheduled 6 follow-up meetings.',
+    'The customer said, "Please share the revised quotation" before 4:00 p.m. (The proposal was sent the same day.)',
+    'The monthly target was INR 8,00,000; the team achieved INR 6,40,000, which represents 80% of the target.',
+    'Lead number SL-1057 was updated on 21/11/2026 (status: "Interested"); the next call is due on Friday.',
+    'The proposal includes 3 options (Basic, Standard, and Premium) with prices and coverage details.'
+  ],
+  Business: [
+    'The accounts team verified invoice INV-2026-184 (dated 12/11/2026) for INR 36,750 before processing payment.',
+    'The manager wrote, "Please close the pending items by 6:00 p.m." (A status update was shared with the team.)',
+    'The monthly report showed revenue of INR 12,50,000 and operating expenses of INR 8,75,000 for October 2026.',
+    'Meeting room 2 was reserved for 11:30 a.m. on 27/11/2026 (Agenda: hiring, service levels, and pending approvals).',
+    'The purchase request listed 15 keyboards at INR 850 each (total INR 12,750) and was approved by the department head.'
+  ]
+};
+
+const sentenceBanks = {
+  Insurance: [
+    "Insurance provides financial protection to businesses against unexpected events, property damage, theft, and other operational risks.",
+    "A suitable policy should reflect the value of the assets, the nature of the business, and the risks faced by the organisation.",
+    "Before issuing a policy, the insurance team reviews the proposal, verifies the details, and checks the supporting documents.",
+    "Customers should read the policy schedule carefully and understand the coverage, exclusions, conditions, and renewal date.",
+    "A claim is assessed after the required information and documents have been submitted to the insurance company.",
+    "The claims team may request invoices, photographs, valuation reports, or other records to understand the reported loss.",
+    "Premiums are calculated after considering the insured value, type of coverage, risk profile, and applicable terms.",
+    "Timely renewal helps customers maintain continuous protection and avoid an unintended gap in insurance coverage.",
+    "Accurate records make it easier to review policies, answer customer questions, and process service requests.",
+    "The relationship manager explains the available options and helps the customer choose coverage that meets business needs.",
+    "Every proposal should be checked for correct names, addresses, asset details, declared values, and contact information.",
+    "Clear communication between the customer, broker, insurer, and claims team helps the process move forward smoothly.",
+    "Businesses should inform their insurance provider when important changes are made to their premises or operations.",
+    "A policy document contains important information about the insured property, coverage period, limits, and conditions.",
+    "The service team follows up on pending documents and keeps the customer informed about the next steps."
+  ],
+  Jewellery: [
+    "Jewellery businesses handle valuable items made from gold, silver, platinum, diamonds, and other precious materials.",
+    "A detailed stock register helps the business track jewellery received, sold, transferred, repaired, or returned.",
+    "The value of an item may depend on its weight, purity, design, stone quality, and current market rates.",
+    "A jewellery showroom should maintain proper security arrangements and records for all high-value inventory.",
+    "Invoices and valuation certificates provide useful evidence when jewellery is insured or submitted for a claim.",
+    "Gold ornaments are checked for purity and weight before the final price is calculated for the customer.",
+    "Diamond jewellery may require a separate description covering the cut, colour, clarity, and carat weight of each stone.",
+    "The store manager checks the daily stock position and reports any difference between physical and recorded inventory.",
+    "Jewellery kept in a safe should be recorded with its description, quantity, value, and identification details.",
+    "A customer should receive a clear invoice showing the product details, making charges, taxes, and final amount.",
+    "The insurance value should be reviewed when stock levels change or when new valuable items are added.",
+    "Proper documentation supports stock verification and helps the business respond to queries without delay.",
+    "The sales team explains the design, metal quality, warranty terms, and care instructions before completing a sale.",
+    "High-value items are handled carefully during movement between the showroom, workshop, and storage location.",
+    "Regular stock checks help identify missing records, incorrect entries, and differences that need attention."
+  ],
+  Sales: [
+    "A successful sales conversation begins with listening carefully and understanding what the customer actually needs.",
+    "Sales professionals should explain product features clearly and connect them with the customer's business requirements.",
+    "A timely follow-up helps maintain communication and gives the customer an opportunity to ask further questions.",
+    "Every lead should be recorded with the customer's name, contact details, requirement, and next follow-up date.",
+    "The sales team reviews its targets regularly and plans daily activities to maintain a healthy business pipeline.",
+    "A clear proposal should mention the scope of service, price, important conditions, and the validity period.",
+    "Customer objections should be handled politely with accurate information and practical explanations.",
+    "Building long-term relationships requires regular communication, reliable service, and a clear understanding of expectations.",
+    "Before making a commitment, the sales executive should confirm the details with the concerned department.",
+    "The team discusses pending opportunities and agrees on the next action for each important customer.",
+    "A professional email should be brief, polite, and specific about the information or action being requested.",
+    "The sales manager reviews performance reports to understand conversions, pending leads, and areas that need attention.",
+    "Customer feedback can help the company improve its service process and identify new business opportunities.",
+    "A meeting summary should record the main discussion points, agreed actions, responsible persons, and expected dates.",
+    "Consistent follow-up and accurate records help the sales team manage opportunities more effectively."
+  ],
+  Business: [
+    "Every department contributes to business performance through clear responsibilities, accurate information, and timely action.",
+    "Daily operations run smoothly when employees follow the agreed process and communicate important updates to the team.",
+    "The accounts department checks invoices, payment details, approval records, and supporting documents before processing a transaction.",
+    "A monthly report helps management review expenses, revenue, pending work, and progress against business targets.",
+    "Employees should verify important figures before sharing a report or updating the company records.",
+    "A purchase request should include the item description, quantity, estimated cost, department, and approval details.",
+    "Meeting notes help employees remember decisions, deadlines, responsibilities, and the actions agreed by the team.",
+    "The operations team coordinates with different departments to resolve pending requests and avoid unnecessary delays.",
+    "A well-organised filing system makes business documents easier to locate, review, and maintain.",
+    "The finance team monitors receipts and payments to maintain accurate records and support regular reporting.",
+    "Managers review work priorities and allocate resources according to deadlines and business requirements.",
+    "Professional communication helps employees share information clearly with colleagues, customers, and business partners.",
+    "Before closing a transaction, the concerned employee should confirm that all required entries have been completed.",
+    "A clear process reduces repeated work and helps the organisation maintain consistent service standards.",
+    "Business records should be updated regularly so that the information remains useful and reliable."
+  ]
+};
+
+const homeScreen = document.getElementById('homeScreen');
+const testScreen = document.getElementById('testScreen');
+const resultScreen = document.getElementById('resultScreen');
+const passageEl = document.getElementById('passage');
+const inputEl = document.getElementById('typingInput');
+let selectedMinutes = 3, durationSeconds = 180, remainingSeconds = 180;
+let passageText = '', category = '', typed = [], totalKeyAttempts = 0;
+let correctedMistakes = 0, totalMistakes = 0, startedAt = 0, timerHandle = null, running = false, timerStarted = false;
+let previousPassage = '';
+
+document.querySelectorAll('.duration').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.duration').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    selectedMinutes = Number(btn.dataset.minutes);
+  });
+});
+
+function shuffle(arr){ return [...arr].sort(() => Math.random() - .5); }
+function makeParagraph(){
+  const categories = Object.keys(sentenceBanks);
+  const choices = categories.filter(c => c !== category || categories.length === 1);
+  category = choices[Math.floor(Math.random() * choices.length)];
+  // Each generated paragraph contains 7 standard sentences and 2 detail-rich
+  // sentences (about 22% of the paragraph), including quotes, brackets and numbers.
+  const regular = shuffle(sentenceBanks[category]).slice(0, 7);
+  const details = shuffle(detailSentenceBanks[category]).slice(0, 2);
+  return shuffle([...regular, ...details]).join(' ');
+}
+function startTest(){
+  clearInterval(timerHandle);
+  durationSeconds = selectedMinutes * 60;
+  remainingSeconds = durationSeconds;
+  let next = makeParagraph();
+  while(next === previousPassage) next = makeParagraph();
+  previousPassage = next;
+  passageText = next;
+  typed = [];
+  totalKeyAttempts = 0;
+  correctedMistakes = 0;
+  totalMistakes = 0;
+  running = true;
+  timerStarted = false;
+  startedAt = 0;
+  homeScreen.style.display = 'none';
+  resultScreen.style.display = 'none';
+  testScreen.style.display = 'block';
+  document.getElementById('categoryLabel').textContent = category + ' paragraph';
+  renderPassage();
+  updateStats();
+  updateTimer();
+  inputEl.value = '';
+  inputEl.focus();
+}
+function renderPassage(){
+  passageEl.innerHTML = '';
+  for(let i=0;i<passageText.length;i++){
+    const span = document.createElement('span');
+    span.className = 'char ' + (i < typed.length ? (typed[i].correct ? 'correct' : 'incorrect') : 'pending');
+    if(i === typed.length && running) span.classList.add('current');
+    span.textContent = passageText[i];
+    passageEl.appendChild(span);
+  }
+  const current = passageEl.querySelector('.current');
+  if(current && current.getBoundingClientRect().bottom > window.innerHeight - 80){
+    current.scrollIntoView({block:'center',behavior:'smooth'});
+  }
+  const shell = document.getElementById('passageShell');
+  if(typed.length === 0) shell.scrollTop = 0;
+}
+function elapsedMinutes(){
+  return Math.max((Date.now() - startedAt) / 60000, 1/60);
+}
+function accuracyErrorRate(){
+  if(totalKeyAttempts === 0) return 0;
+  return (totalMistakes / totalKeyAttempts) * 100;
+}
+function accuracy(){
+  if(totalKeyAttempts === 0) return 100;
+  return 100 - Math.round(accuracyErrorRate());
+}
+function correctCount(){ return typed.filter(x => x.correct).length; }
+function currentGrossCpm(){
+  return Math.round(totalKeyAttempts / elapsedMinutes());
+}
+function currentNetCpm(){
+  return Math.round(Math.max(0, totalKeyAttempts - totalMistakes) / elapsedMinutes());
+}
+function currentGrossWpm(){
+  return Math.round((totalKeyAttempts / 5) / elapsedMinutes());
+}
+function currentNetWpm(){
+  return Math.round((Math.max(0, totalKeyAttempts - totalMistakes) / 5) / elapsedMinutes());
+}
+function updateStats(){
+  document.getElementById('liveGrossWpm').textContent = currentGrossWpm();
+  document.getElementById('liveNetWpm').textContent = currentNetWpm();
+  document.getElementById('liveGrossCpm').textContent = currentGrossCpm();
+  document.getElementById('liveNetCpm').textContent = currentNetCpm();
+  document.getElementById('liveAccuracy').textContent = accuracy() + '%';
+  const pct = Math.round((typed.length / passageText.length) * 100);
+  document.getElementById('liveProgress').textContent = pct + '%';
+  document.getElementById('progressBar').style.width = pct + '%';
+}
+function updateTimer(){
+  const m = Math.floor(remainingSeconds/60);
+  const s = remainingSeconds%60;
+  document.getElementById('timer').textContent = String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+}
+function handleKey(e){
+  if(!running) return;
+  if(e.ctrlKey || e.metaKey || e.altKey) return;
+  if(e.key === 'Tab' || e.key === 'Escape' || e.key.startsWith('Arrow')) return;
+  if(e.key === 'Backspace'){
+    e.preventDefault();
+    if(typed.length){
+      const removed = typed.pop();
+      if(!removed.correct) correctedMistakes++;
+      renderPassage();
+      updateStats();
+    }
+    return;
+  }
+  if(e.key === 'Enter') return;
+  if(e.key.length !== 1) return;
+  e.preventDefault();
+  if(typed.length >= passageText.length) return;
+  if(!timerStarted){
+    timerStarted = true;
+    startedAt = Date.now();
+    timerHandle = setInterval(() => {
+      remainingSeconds = Math.max(0, remainingSeconds - 1);
+      updateTimer();
+      updateStats();
+      if(remainingSeconds === 0) finishTest('time');
+    }, 1000);
+  }
+  const expected = passageText[typed.length];
+  const correct = e.key === expected;
+  typed.push({value:e.key,correct});
+  totalKeyAttempts++;
+  if(!correct) totalMistakes++;
+  renderPassage();
+  updateStats();
+  if(typed.length >= passageText.length) finishTest('complete');
+}
+document.addEventListener('keydown', handleKey);
+document.getElementById('passageShell').addEventListener('click', () => inputEl.focus());
+document.getElementById('startBtn').addEventListener('click', startTest);
+document.getElementById('restartTestBtn').addEventListener('click', () => { if(running) startTest(); });
+document.getElementById('repeatBtn').addEventListener('click', startTest);
+document.getElementById('homeBtn').addEventListener('click', () => {
+  clearInterval(timerHandle); running=false;
+  resultScreen.style.display='none'; testScreen.style.display='none'; homeScreen.style.display='block';
+  window.scrollTo(0,0);
+});
+document.getElementById('printBtn').addEventListener('click', () => window.print());
+
+function finishTest(reason){
+  if(!running) return;
+  running = false;
+  clearInterval(timerHandle);
+  const elapsed = timerStarted ? Math.min(durationSeconds, Math.max(1, (Date.now()-startedAt)/1000)) : 1;
+  const grossCpm = Math.round(totalKeyAttempts / (elapsed/60));
+  const netCpm = Math.round(Math.max(0, totalKeyAttempts - totalMistakes) / (elapsed/60));
+  const grossWpm = Math.round(grossCpm / 5);
+  const netWpm = Math.round(netCpm / 5);
+  const acc = accuracy();
+  let label, badge;
+  if(acc < 95 || netWpm < 25){ label='NOT UP TO THE MARK'; badge='badge-bad'; }
+  else if(netWpm <= 30){ label='CAN WORK'; badge='badge-work'; }
+  else if(netWpm <= 40){ label='GOOD'; badge='badge-good'; }
+  else { label='EXCELLENT'; badge='badge-excellent'; }
+  document.getElementById('resultGrossWpm').textContent = grossWpm;
+  document.getElementById('resultNetWpm').textContent = netWpm;
+  document.getElementById('resultGrossCpm').textContent = grossCpm;
+  document.getElementById('resultNetCpm').textContent = netCpm;
+  document.getElementById('resultAccuracy').textContent = acc + '%';
+  document.getElementById('resultErrors').textContent = totalMistakes;
+  document.getElementById('resultBadge').textContent = label;
+  document.getElementById('resultBadge').className = 'result-badge '+badge;
+  const endText = reason === 'complete' ? 'Paragraph completed' : 'Time completed';
+  document.getElementById('resultMeta').textContent = `${selectedMinutes}-minute assessment · ${endText} · ${new Date().toLocaleDateString()}`;
+  document.getElementById('resultExplanation').textContent =
+    acc < 95 ? `Accuracy was below the required 95%. The assessment is Not Up to the Mark regardless of typing speed.`
+    : netWpm < 25 ? `Accuracy requirement met. Net typing speed below 25 WPM is Not Up to the Mark.`
+    : netWpm <= 30 ? `Accuracy requirement met. Net typing speed of 25–30 WPM: Can Work.`
+    : netWpm <= 40 ? `Accuracy requirement met. Net typing speed of 31–40 WPM: Good.`
+    : `Accuracy requirement met. Net typing speed above 40 WPM: Excellent.`;
+  testScreen.style.display='none';
+  resultScreen.style.display='block';
+  window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
