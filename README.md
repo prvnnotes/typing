@@ -1,5 +1,5 @@
-# Kataria Typing Assessment Portal — Version 1.9
+# Kataria Typing Assessment Portal — Version 2.0
 
-- Added a Restart button beside the timer on the active typing-test screen.
-- Restart immediately resets the selected duration, clears the current attempt and loads a fresh random paragraph.
-- Existing scoring, sticky status bar and approved result screen are retained.
+- Replaced the text-only header branding with the supplied official Kataria Business Insurance logo.
+- Logo is embedded directly into `index.html`, so no separate image upload is required.
+- Existing v1.9 assessment behaviour, scoring, timer, restart button, and result screen are retained.
