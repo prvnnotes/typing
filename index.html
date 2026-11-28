@@ -344,7 +344,7 @@ const passageEl = document.getElementById('passage');
 const inputEl = document.getElementById('typingInput');
 let selectedMinutes = 3, durationSeconds = 180, remainingSeconds = 180;
 let passageText = '', category = '', typed = [], totalKeyAttempts = 0;
-let correctedMistakes = 0, totalMistakes = 0, startedAt = 0, timerHandle = null, running = false, timerStarted = false;
+let correctedMistakes = 0, totalMistakes = 0, startedAt = 0, timerDeadline = 0, timerHandle = null, running = false, timerStarted = false;
 let previousPassage = '';
 
 document.querySelectorAll('.duration').forEach(btn => {
@@ -381,6 +381,7 @@ function startTest(){
   running = true;
   timerStarted = false;
   startedAt = 0;
+  timerDeadline = 0;
   homeScreen.style.display = 'none';
   resultScreen.style.display = 'none';
   testScreen.style.display = 'block';
@@ -467,12 +468,20 @@ function handleKey(e){
   if(!timerStarted){
     timerStarted = true;
     startedAt = Date.now();
+    timerDeadline = startedAt + (durationSeconds * 1000);
+    // Derive remaining time from an absolute deadline so delayed browser
+    // intervals cannot leave the test running after the clock reaches 00:00.
     timerHandle = setInterval(() => {
-      remainingSeconds = Math.max(0, remainingSeconds - 1);
+      if(!running) {
+        clearInterval(timerHandle);
+        return;
+      }
+      const millisecondsLeft = Math.max(0, timerDeadline - Date.now());
+      remainingSeconds = Math.ceil(millisecondsLeft / 1000);
       updateTimer();
       updateStats();
-      if(remainingSeconds === 0) finishTest('time');
-    }, 1000);
+      if(millisecondsLeft <= 0) finishTest('time');
+    }, 200);
   }
   const expected = passageText[typed.length];
   const correct = e.key === expected;
@@ -489,7 +498,7 @@ document.getElementById('startBtn').addEventListener('click', startTest);
 document.getElementById('restartTestBtn').addEventListener('click', () => { if(running) startTest(); });
 document.getElementById('repeatBtn').addEventListener('click', startTest);
 document.getElementById('homeBtn').addEventListener('click', () => {
-  clearInterval(timerHandle); running=false;
+  clearInterval(timerHandle); running=false; timerDeadline=0;
   resultScreen.style.display='none'; testScreen.style.display='none'; homeScreen.style.display='block';
   window.scrollTo(0,0);
 });
@@ -498,7 +507,10 @@ document.getElementById('printBtn').addEventListener('click', () => window.print
 function finishTest(reason){
   if(!running) return;
   running = false;
+  remainingSeconds = 0;
+  updateTimer();
   clearInterval(timerHandle);
+  timerDeadline = 0;
   const elapsed = timerStarted ? Math.min(durationSeconds, Math.max(1, (Date.now()-startedAt)/1000)) : 1;
   const grossCpm = Math.round(totalKeyAttempts / (elapsed/60));
   const netCpm = Math.round(Math.max(0, totalKeyAttempts - totalMistakes) / (elapsed/60));
@@ -523,7 +535,6 @@ function finishTest(reason){
   document.getElementById('netCpmBar').style.width = (grossCpm > 0 ? (netCpm / grossCpm) * 100 : 0) + '%';
   const endText = reason === 'complete' ? 'Paragraph completed' : 'Time completed';
   document.getElementById('resultMeta').textContent = `${selectedMinutes}-minute assessment · ${endText} · ${new Date().toLocaleDateString()}`;
-  document.getElementById('resultExplanation').textContent = 'Assessment completed. Review the performance metrics below.';
   testScreen.style.display='none';
   resultScreen.style.display='block';
   window.scrollTo(0,0);
