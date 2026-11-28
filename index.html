@@ -15,7 +15,7 @@ body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:
 .topbar{height:82px;background:#fff;border-bottom:1px solid #e5e8ec;display:flex;align-items:center;padding:0 5.5%;gap:16px}
 .brand-logo{display:block;width:190px;height:58px;object-fit:contain;object-position:left center}
 .toplabel{margin-left:auto;color:#778393;font-size:12px;letter-spacing:.7px;text-transform:uppercase}
-main{max-width:1120px;margin:42px auto;padding:0 24px}
+main{width:100%;max-width:1680px;margin:28px auto;padding:0 clamp(22px,3.2vw,56px)}
 .panel{background:#fff;border:1px solid #e8ebef;border-radius:14px;box-shadow:0 8px 28px rgba(20,43,70,.05)}
 .home{max-width:700px;margin:8vh auto 0;padding:52px 48px;text-align:center}
 .kicker{font-size:11px;letter-spacing:2px;color:#8792a0;font-weight:700;text-transform:uppercase}
@@ -32,7 +32,7 @@ h1{color:var(--navy);font-size:32px;margin:14px 0 10px}
 .full{width:100%;max-width:330px}
 .note{font-size:12px;color:#98a1ac;margin-top:20px}
 #testScreen{display:none}
-.test-wrap{padding:24px 28px 30px}
+.test-wrap{padding:26px clamp(24px,3vw,48px) 32px}
 .test-status{
   position:sticky;top:0;z-index:20;background:#fff;
   padding:0 0 12px;margin:0 0 18px;
@@ -41,13 +41,13 @@ h1{color:var(--navy);font-size:32px;margin:14px 0 10px}
 .test-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
 .test-brand{font-size:13px;letter-spacing:1.5px;color:var(--navy);font-weight:800}
 .timer-actions{display:flex;align-items:center;gap:18px}.timer{font-size:25px;font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}.restart-btn{border:1px solid #d5dde7;background:#fff;color:var(--navy);border-radius:7px;padding:8px 12px;font-size:12px;font-weight:700;cursor:pointer}.restart-btn:hover{background:#f2f6fb;border-color:#aebed0}
-.stats{display:flex;gap:26px;align-items:center;color:#77818e;font-size:13px}
+.stats{display:flex;gap:clamp(14px,2vw,30px);align-items:center;flex-wrap:wrap;color:#77818e;font-size:13px}
 .stats strong{color:#3e4b5b;font-size:15px;margin-left:5px}
-.progress{height:4px;background:#edf0f3;border-radius:9px;overflow:hidden;margin-bottom:20px}
+.progress{height:4px;background:#edf0f3;border-radius:9px;overflow:hidden;margin:10px 0 0}
 .progress span{display:block;height:100%;width:0;background:var(--navy2);transition:width .15s}
-.passage-shell{background:#fff;border-radius:10px;padding:10px 10px 6px;border:1px solid #eef0f2;min-height:300px}
-.passage{font-family:Arial,Helvetica,sans-serif;font-size:29px;line-height:1.98;letter-spacing:5px;word-spacing:1px;color:#555;overflow-wrap:normal;word-break:normal;hyphens:none;user-select:none}
-.passage .char{border-radius:5px;padding:1px 1px 2px;white-space:pre-wrap}
+.passage-shell{background:#fff;border-radius:10px;padding:28px clamp(22px,3vw,44px);border:1px solid #e8edf2;min-height:62vh;cursor:text}
+.passage{font-family:Arial,Helvetica,sans-serif;font-size:clamp(24px,1.9vw,29px);line-height:1.85;letter-spacing:1px;word-spacing:0;color:#4b5563;overflow-wrap:normal;word-break:normal;hyphens:none;user-select:none;max-width:none}
+.passage .char{border-radius:3px;padding:1px 0 2px;white-space:pre-wrap}
 .passage .correct{color:var(--green);background:var(--green-bg)}
 .passage .incorrect{color:var(--red);background:var(--red-bg)}
 .passage .current{border-bottom:3px solid var(--blue);border-radius:0}
@@ -55,14 +55,14 @@ h1{color:var(--navy);font-size:32px;margin:14px 0 10px}
 .input-hint{text-align:center;color:#9aa3ad;font-size:12px;margin:17px 0 0}
 .hidden-input{position:fixed;opacity:0;left:-1000px;top:-1000px;width:1px;height:1px}
 .test-foot{display:flex;justify-content:space-between;align-items:center;margin-top:17px;color:#7b8490;font-size:12px}
-#resultScreen{display:none;max-width:760px;margin:5vh auto 0;padding:38px 42px}
+#resultScreen{display:none;max-width:1120px;margin:5vh auto 0;padding:38px clamp(24px,3vw,46px)}
 .result-top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
 .result-top h2{color:var(--navy);margin:0 0 6px;font-size:25px}
 .result-sub{font-size:13px;color:#84909d}
 .result-badge{border-radius:30px;padding:10px 15px;font-size:11px;letter-spacing:.5px;font-weight:800;text-align:center}
 .badge-excellent{background:#e6f4e8;color:#287b39}.badge-good{background:#e8f3eb;color:#347d4c}
 .badge-work{background:#fff3d9;color:#94630a}.badge-bad{background:#fde8e8;color:#b73c3c}
-.result-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:30px 0 24px}
+.result-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:30px 0 24px}
 .metric{background:#f7f9fb;border:1px solid #edf0f3;border-radius:10px;padding:20px}
 .metric strong{display:block;color:var(--navy);font-size:29px;margin-bottom:6px;font-variant-numeric:tabular-nums}
 .metric span{color:#7d8793;font-size:12px}
@@ -75,12 +75,13 @@ h1{color:var(--navy);font-size:32px;margin:14px 0 10px}
  main{margin:20px auto;padding:0 12px}.home{padding:38px 20px;margin-top:5vh}
  h1{font-size:26px}.durations{gap:7px}.duration{min-width:0;padding:12px 18px}
  .duration.active{padding:11px 17px}.test-wrap{padding:17px 13px}
- .test-status{padding-bottom:10px;margin-bottom:14px}.timer-actions{gap:9px}.restart-btn{padding:7px 9px;font-size:11px}
- .passage{font-size:21px;letter-spacing:2.5px;line-height:2}
+ .test-wrap{padding:16px 14px 22px}.test-status{padding:6px 0 10px;margin-bottom:14px}.timer-actions{gap:9px}.restart-btn{padding:7px 9px;font-size:11px}
+ .passage-shell{padding:18px 14px;min-height:55vh}.passage{font-size:21px;letter-spacing:.5px;line-height:1.9}
  .stats{gap:10px;font-size:11px}.stats strong{font-size:13px}
- #resultScreen{padding:27px 20px;margin-top:3vh}.result-grid{gap:9px}
+ #resultScreen{padding:27px 20px;margin-top:3vh}.result-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
  .metric{padding:15px}.metric strong{font-size:25px}
 }
+@media(min-width:701px) and (max-width:1050px){.result-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.passage{font-size:24px;letter-spacing:.7px}}
 @media print{
  body{background:#fff}.topbar,.result-actions,.footer{display:none!important}
  #resultScreen{display:block!important;box-shadow:none;border:0;margin:0;max-width:none}
@@ -141,7 +142,6 @@ h1{color:var(--navy);font-size:32px;margin:14px 0 10px}
         <h2>Typing Assessment Result</h2>
         <div class="result-sub" id="resultMeta">3-minute assessment</div>
       </div>
-      <div id="resultBadge" class="result-badge badge-good">GOOD</div>
     </div>
     <div class="result-grid">
       <div class="metric"><strong id="resultGrossWpm">0</strong><span>GROSS WORDS PER MINUTE</span></div>
@@ -151,14 +151,14 @@ h1{color:var(--navy);font-size:32px;margin:14px 0 10px}
       <div class="metric"><strong id="resultAccuracy">100%</strong><span>ACCURACY</span></div>
       <div class="metric"><strong id="resultErrors">0</strong><span>TOTAL ERRORS</span></div>
     </div>
-    <div class="result-rule" id="resultExplanation"></div>
+    <div class="result-rule" id="resultExplanation">Assessment completed. Review the performance metrics below.</div>
     <div class="result-actions">
       <button id="repeatBtn" class="btn">REPEAT TEST</button>
       <button id="homeBtn" class="btn secondary">BACK TO HOME</button>
       <button id="printBtn" class="btn secondary">PRINT RESULT</button>
     </div>
   </section>
-  <div class="footer">KATARIA BUSINESS INSURANCE · INTERNAL USE</div>
+  <div class="footer">KATARIA BUSINESS INSURANCE · TYPING ASSESSMENT</div>
 </main>
 
 <script>
@@ -433,27 +433,15 @@ function finishTest(reason){
   const grossWpm = Math.round(grossCpm / 5);
   const netWpm = Math.round(netCpm / 5);
   const acc = accuracy();
-  let label, badge;
-  if(acc < 95 || netWpm < 25){ label='NOT UP TO THE MARK'; badge='badge-bad'; }
-  else if(netWpm <= 30){ label='CAN WORK'; badge='badge-work'; }
-  else if(netWpm <= 40){ label='GOOD'; badge='badge-good'; }
-  else { label='EXCELLENT'; badge='badge-excellent'; }
   document.getElementById('resultGrossWpm').textContent = grossWpm;
   document.getElementById('resultNetWpm').textContent = netWpm;
   document.getElementById('resultGrossCpm').textContent = grossCpm;
   document.getElementById('resultNetCpm').textContent = netCpm;
   document.getElementById('resultAccuracy').textContent = acc + '%';
   document.getElementById('resultErrors').textContent = totalMistakes;
-  document.getElementById('resultBadge').textContent = label;
-  document.getElementById('resultBadge').className = 'result-badge '+badge;
   const endText = reason === 'complete' ? 'Paragraph completed' : 'Time completed';
   document.getElementById('resultMeta').textContent = `${selectedMinutes}-minute assessment · ${endText} · ${new Date().toLocaleDateString()}`;
-  document.getElementById('resultExplanation').textContent =
-    acc < 95 ? `Accuracy was below the required 95%. The assessment is Not Up to the Mark regardless of typing speed.`
-    : netWpm < 25 ? `Accuracy requirement met. Net typing speed below 25 WPM is Not Up to the Mark.`
-    : netWpm <= 30 ? `Accuracy requirement met. Net typing speed of 25–30 WPM: Can Work.`
-    : netWpm <= 40 ? `Accuracy requirement met. Net typing speed of 31–40 WPM: Good.`
-    : `Accuracy requirement met. Net typing speed above 40 WPM: Excellent.`;
+  document.getElementById('resultExplanation').textContent = 'Assessment completed. Review the performance metrics below.';
   testScreen.style.display='none';
   resultScreen.style.display='block';
   window.scrollTo(0,0);
